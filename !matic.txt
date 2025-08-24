@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For My Crush 💘</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#0f0f14;
+      --card:#151521cc; /* glass */
+      --text:#f7f7fb;
+      --muted:#b7b7c9;
+      --accent:#ff4d6d;
+      --accent-2:#7b61ff;
+      --ring: rgba(255,77,109,0.4);
+    }
+    * { box-sizing: border-box }
+    html, body { height: 100%; }
+    body{
+      margin:0; background: radial-gradient(1200px 800px at 80% -10%, #1b1630 0%, #0f0f14 60%), var(--bg);
+      color:var(--text); font-family: Poppins, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, sans-serif;
+      overflow-x:hidden;
+    }
+    .wrap{
+      min-height:100dvh; display:grid; place-items:center; padding:40px 20px;
+      position:relative; z-index:1;
+    }
+    .card{
+      width:min(720px, 96%);
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border:1px solid #ffffff18;
+      border-radius:24px; padding:28px; position:relative; overflow:hidden;
+      box-shadow: 0 10px 40px #00000080;
+    }
+    .ribbon{
+      position:absolute; inset:auto -40px -40px auto; rotate:-12deg; background:linear-gradient(135deg, var(--accent), #ff9a9e);
+      color:white; padding:10px 60px; font-weight:700; border-radius:10px; letter-spacing:.5px;
+      box-shadow: 0 10px 20px #00000066;
+    }
+    header{ display:flex; gap:16px; align-items:center; }
+    .heart-logo{
+      width:56px; height:56px; border-radius:16px; display:grid; place-items:center;
+      background: radial-gradient(circle at 30% 30%, #ff9aa2, var(--accent));
+      box-shadow: 0 0 0 8px #ff4d6d22, 0 10px 30px #00000088;
+      animation: pulse 1.6s infinite ease-in-out;
+    }
+    .heart-logo svg{ filter: drop-shadow(0 2px 8px #00000088); }
+    @keyframes pulse{ 0%,100%{ transform: scale(1);} 50%{ transform: scale(1.06);} }
+
+    h1{ margin:0; font-size: clamp(24px, 4vw, 36px); font-weight:800; letter-spacing:.3px; }
+    p{ line-height:1.7; color:var(--muted); margin:12px 0 0; }
+
+    .note{
+      margin:22px 0; padding:18px; border-radius:18px; border:1px dashed #ffffff2a; background:#ffffff07;
+      position:relative;
+    }
+    .byline{ font-size:14px; color:#dcdcf7; opacity:.85; margin-top:10px }
+
+    .cta{
+      margin-top:22px; display:flex; gap:12px; flex-wrap:wrap;
+    }
+    .btn{
+      appearance:none; border:none; outline:none; cursor:pointer; font-weight:700; letter-spacing:.2px;
+      padding:14px 18px; border-radius:14px; transition:.18s transform, .18s opacity, .18s box-shadow;
+      box-shadow: 0 6px 20px #00000066; user-select:none;
+    }
+    .btn:active{ transform: translateY(1px) scale(.99); }
+    .btn-primary{ background:linear-gradient(135deg, var(--accent) 0%, #ff7aa2 100%); color:white; }
+    .btn-ghost{ background:#ffffff10; color:var(--text); border:1px solid #ffffff1a }
+
+    .evasive{ position:relative }
+
+    .ticket{ display:none; margin-top:24px; }
+    .ticket .stub{
+      background:linear-gradient(135deg, #201a3d, #2e235b); color:#fff; padding:20px; border-radius:18px; border:1px solid #ffffff1a;
+      display:grid; gap:10px; text-align:center;
+    }
+    .stub h3{ margin:0; font-size:24px; }
+    .stub small{ color:#cfcff0 }
+
+    .footer{ margin-top:18px; font-size:12px; color:#bcbcd9; opacity:.9 }
+
+    /* floating hearts */
+    .bg-hearts{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0 }
+    .heart{ position:absolute; width:14px; height:14px; transform:translate(-50%,-50%) rotate(45deg); opacity:.9; }
+    .heart:before, .heart:after{
+      content:""; position:absolute; width:14px; height:14px; background:inherit; border-radius:50%;
+    }
+    .heart:before{ left:-7px }
+    .heart:after{ top:-7px }
+
+    /* typewriter caret */
+    .caret{ display:inline-block; width:10px; height:1.05em; translate:0 .2em; background:currentColor; opacity:.5; animation: blink .9s steps(1) infinite; }
+    @keyframes blink{ 50%{ opacity:0 } }
+
+    /* Accessibility focus */
+    .btn:focus-visible{ box-shadow: 0 0 0 6px var(--ring); }
+  </style>
+</head>
+<body>
+  <div class="bg-hearts" id="bgHearts"></div>
+
+  <div class="wrap">
+    <article class="card" role="region" aria-labelledby="title">
+      <span class="ribbon">special delivery</span>
+      <header>
+        <div class="heart-logo" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 21s-6.716-4.66-9.192-7.136C-0.278 10.47.486 6.12 3.464 4.05 6.44 1.98 9.66 3.406 12 6c2.34-2.594 5.56-4.02 8.536-1.95 2.978 2.07 3.742 6.42.656 9.814C18.716 16.34 12 21 12 21z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 id="title">Hi, <span class="crush-name">Crush</span> 🥰</h1>
+          <p id="typed"> <span class="caret"></span></p>
+        </div>
+      </header>
+
+      <section class="note" aria-live="polite">
+        <!-- Edit this message! -->
+        <p id="letter" data-text="I made you a tiny corner of the internet because you make my world a little brighter. If this makes you smile, then my mission is complete. 💖"></p>
+        <div class="byline">— from <strong class="your-name">Your Secret Admirer</strong></div>
+      </section>
+
+      <div class="cta" id="cta">
+        <button class="btn btn-primary" id="yesBtn" aria-label="Say yes">Go on a date with me 💌</button>
+        <button class="btn btn-ghost evasive" id="noBtn" aria-label="Say no">Maybe… not yet 😅</button>
+      </div>
+
+      <div class="ticket" id="ticket" aria-hidden="true">
+        <div class="stub">
+          <h3>✨ Golden Date Ticket ✨</h3>
+          <small>Admit One: <span class="crush-name">Crush</span> + <span class="your-name">Me</span></small>
+          <div style="font-size:13px; opacity:.9">Redeemable for coffee, ice cream, or a sunset walk. Expires: never.</div>
+        </div>
+      </div>
+
+      <div class="footer">Tip: change the names & message in the HTML (search for <code>crush-name</code>, <code>your-name</code>, and <code>data-text</code>).</div>
+    </article>
+  </div>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti" style="position:fixed; inset:0; pointer-events:none; z-index:2"></canvas>
+
+  <script>
+    // ===== Customizable Bits =====
+    const YOUR_NAME = "Your Name";      // ← change to your name
+    const CRUSH_NAME = "Crush";          // ← change to your crush's name
+    const OPENING_LINE = `I have a tiny question…`;
+
+    // ===== Apply names =====
+    document.querySelectorAll('.your-name').forEach(n=> n.textContent = YOUR_NAME);
+    document.querySelectorAll('.crush-name').forEach(n=> n.textContent = CRUSH_NAME);
+
+    // ===== Typewriter for opening line =====
+    const typed = document.getElementById('typed');
+    const caret = typed.querySelector('.caret');
+    let i=0; const speed = 28;
+    function type(){
+      if(i < OPENING_LINE.length){
+        caret.insertAdjacentText('beforebegin', OPENING_LINE[i++]);
+        setTimeout(type, speed);
+      } else { caret.remove(); startLetter(); }
+    }
+
+    // ===== Reveal the letter gradually =====
+    function startLetter(){
+      const el = document.getElementById('letter');
+      const text = el.dataset.text;
+      let j=0; el.textContent = '';
+      const t = setInterval(()=>{
+        el.textContent += text[j++];
+        if(j >= text.length) clearInterval(t);
+      }, 16);
+    }
+
+    // ===== Floating hearts background =====
+    const bg = document.getElementById('bgHearts');
+    const heartColors = ['#ff4d6d', '#ff8fab', '#ffa6c1', '#f7cad0', '#7b61ff'];
+    function spawnHeart(x, y, size){
+      const h = document.createElement('div');
+      h.className = 'heart';
+      const c = heartColors[Math.floor(Math.random()*heartColors.length)];
+      h.style.background = c; h.style.left = x+'px'
